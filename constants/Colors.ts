@@ -4,14 +4,27 @@
  */
 
 const tintColorLight = '#0a7ea4';
+const tintColorDark = '#fff';
 
 export const Colors = {
-  text: 'white',
-  background: '#fff',
-  primary: "#E5A000",
-  secondary: "#AA7700",
-  lightPrimary: "#FFB200",
-  blue: "#33ABE1",
-  tint: tintColorLight,
-  icon: '#687076',
+  light: {
+    text: '#11181C',
+    background: '#fff',
+    primary: "#E5A000",
+    secondary: "#AA7700",
+    lightPrimary: "#FFB200",
+    blue: "#33ABE1",
+    tint: tintColorLight,
+    icon: '#687076',
+  },
+  dark: {
+    text: '#ECEDEE',
+    background: '#151718',
+    primary: "#E5A000",
+    secondary: "#AA7700",
+    lightPrimary: "#FFB200",
+    blue: "#33ABE1",
+    tint: tintColorDark,
+    icon: '#9BA1A6',
+  },
 };

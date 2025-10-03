@@ -1,4 +1,4 @@
-import { Colors } from "@/constants/Colors";
+import { useThemeColor } from "@/hooks/useThemeColor";
 import {
   ActivityIndicator,
   GestureResponderEvent,
@@ -24,6 +24,9 @@ export function LegoButton({
   loading?: boolean;
 }) {
   const pressAnimation = useSharedValue(0);
+  const primary = useThemeColor({}, "primary");
+  const secondary = useThemeColor({}, "secondary");
+  const text = useThemeColor({}, "text");
 
   // Animation In function to show that user is pressing button
   const onPressAnimationIn = () => {
@@ -44,12 +47,12 @@ export function LegoButton({
   const animatedStyle = useAnimatedStyle(() => ({
     borderTopWidth: pressAnimation.value,
     borderBottomWidth: 5 - pressAnimation.value,
-    borderColor: Colors.secondary,
+    borderColor: secondary,
     borderRadius: 8,
     borderBottomStartRadius: 10,
     shadowColor: "black",
     shadowOpacity: 0.1,
-    backgroundColor: Colors.primary,
+    backgroundColor: primary,
     height: 50,
     maxWidth: 250,
     minWidth: 160,
@@ -61,6 +64,7 @@ export function LegoButton({
 
   return (
     <Pressable
+      testID="lego-button"
       onPress={(p) => {
         onPress(p);
       }}
@@ -71,9 +75,13 @@ export function LegoButton({
       <Animated.View style={animatedStyle}>
         <Dot position={DotPosition.topLeft} />
         <Dot position={DotPosition.bottomLeft} />
-        <Text style={styles.text}>
+        <Text style={[styles.text, { color: text }]}>
           {loading ? (
-            <ActivityIndicator style={{ marginTop: 12 }} color="red" />
+            <ActivityIndicator
+              testID="activity-indicator"
+              style={{ marginTop: 12 }}
+              color="red"
+            />
           ) : (
             title
           )}
@@ -90,6 +98,5 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: "SpaceMono",
     lineHeight: 32,
-    color: Colors.text,
   },
 });

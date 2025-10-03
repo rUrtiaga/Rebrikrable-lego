@@ -1,0 +1,29 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`renders correctly 1`] = `
+<TextInput
+  collapsable={false}
+  handlerTag={1}
+  handlerType="NativeViewGestureHandler"
+  onGestureHandlerEvent={[Function]}
+  onGestureHandlerStateChange={[Function]}
+  placeholder="Enter text"
+  placeholderTextColor="grey"
+  style={
+    {
+      "borderColor": "#E5A000",
+      "borderCurve": "circular",
+      "borderRadius": 5,
+      "borderStyle": "solid",
+      "borderWidth": 5,
+      "color": "#E5A000",
+      "fontFamily": "SpaceMono",
+      "fontSize": 16,
+      "margin": 6,
+      "minHeight": 40,
+      "minWidth": 250,
+      "padding": 8,
+    }
+  }
+/>
+`;

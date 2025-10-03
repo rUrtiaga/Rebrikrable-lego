@@ -31,6 +31,7 @@ exports[`Lego-Button renders correctly 1`] = `
   onResponderTerminate={[Function]}
   onResponderTerminationRequest={[Function]}
   onStartShouldSetResponder={[Function]}
+  testID="lego-button"
 >
   <View
     collapsable={false}
@@ -131,12 +132,16 @@ exports[`Lego-Button renders correctly 1`] = `
     />
     <Text
       style={
-        {
-          "color": "white",
-          "fontFamily": "SpaceMono",
-          "fontSize": 13,
-          "lineHeight": 32,
-        }
+        [
+          {
+            "fontFamily": "SpaceMono",
+            "fontSize": 13,
+            "lineHeight": 32,
+          },
+          {
+            "color": "#11181C",
+          },
+        ]
       }
     >
       this is a title

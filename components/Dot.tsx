@@ -1,6 +1,6 @@
 import { View, Text, StyleSheet } from "react-native";
 import React from "react";
-import { Colors } from "@/constants/Colors";
+import { useThemeColor } from "@/hooks/useThemeColor";
 
 export enum DotPosition {
   topLeft = "topLeft",
@@ -10,7 +10,17 @@ export enum DotPosition {
 }
 
 const Dot = (props: { position: DotPosition }) => {
-  return <View style={{...styles.dot, ...styles[props.position]}} />;
+  const secondary = useThemeColor({}, "secondary");
+  const lightPrimary = useThemeColor({}, "lightPrimary");
+
+  const dotStyle = {
+    ...styles.dot,
+    borderColor: secondary,
+    backgroundColor: lightPrimary,
+    ...styles[props.position],
+  };
+
+  return <View style={dotStyle} />;
 };
 
 const styles = StyleSheet.create({
@@ -21,8 +31,6 @@ const styles = StyleSheet.create({
     elevation: 4,
     borderBottomWidth: 1,
     borderRightWidth: 1,
-    borderColor: Colors.secondary,
-    backgroundColor: Colors.lightPrimary,
     width: 14,
     height: 14,
     borderRadius: 50,
